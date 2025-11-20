@@ -4,6 +4,6 @@ import { Injectable } from '@nestjs/common';
 export class AppService {
   getHello(): string {
     
-   return {message: "Welcome to NestJS E-commerce API!'};
+   return "Welcome to NestJS E-commerce API!"
   }
 }
