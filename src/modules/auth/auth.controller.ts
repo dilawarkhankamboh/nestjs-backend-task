@@ -13,6 +13,7 @@ export class AuthController {
 
   @Post('login')
   async login(@Body() user: any) {
+    // eslint-disable-next-line prettier/prettier
     const validatedUser = await this.authService.validateUser(user.email, user.password);
     if (!validatedUser) {
       throw new UnauthorizedException('Invalid credentials');

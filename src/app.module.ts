@@ -1,8 +1,12 @@
+// src/app.module.ts
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersModule } from './modules/users/users.module';
 import { ProductsModule } from './modules/products/products.module';
+import { AppService } from './app.service';
+import { AppController } from './app.controller';
+
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -21,5 +25,7 @@ import { ProductsModule } from './modules/products/products.module';
     UsersModule,
     ProductsModule,
   ],
+  controllers: [AppController], // <- Add this
+  providers: [AppService],      // <- Add this
 })
 export class AppModule {}
